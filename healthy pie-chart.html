@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthy Pie Chart</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-image: url('piebg.jpeg');
+            background-size: cover;
+            background-position: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color:  rgb(168, 41, 119);
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow:  rgb(168, 41, 119);
+            max-width: 500px;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow:  rgb(168, 41, 119);
+        }
+
+        canvas {
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        button {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #007BFF, #28A745);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #0056b3, #218838);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><b>Healthy Pie Chart</b></h1>
+        <canvas id="pie-chart" width="400" height="400"></canvas>
+
+        <div class="button-container">
+            <button onclick="goToBMIPieChart()">View BMI Pie Chart</button>
+            <!-- New Button to navigate to History page -->
+            <button onclick="goToHistory()">View BMI History</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('pie-chart').getContext('2d');
+        const data = {
+            labels: ['Fruits', 'Vegetables', 'Protein', 'Carbohydrates'],
+            datasets: [{
+                label: 'Food Groups',
+                data: [30, 20, 20, 30], // Adjust these values as needed
+                backgroundColor: [
+                    '#ff69b4', // Fruits
+                    '#33cc33', // Vegetables
+                    '#0066ff', // Protein
+                    '#ffff66'  // Carbohydrates
+                ],
+                borderColor: '#fff',
+                borderWidth: 2
+            }]
+        };
+
+        const pieChart = new Chart(ctx, {
+            type: 'pie',
+            data: data,
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(tooltipItem) {
+                                const data = tooltipItem.raw;
+                                const total = tooltipItem.chart._metasets[0].total;
+                                const percentage = ((data / total) * 100).toFixed(2);
+                                return `${tooltipItem.label}: ${percentage}%`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Function to go back to the previous page
+        function goBack() {
+            window.history.back();
+        }
+
+        // New Function to navigate to BMI Pie Chart page
+        function goToBMIPieChart() {
+            window.location.href = 'bmi-pie-chart.html';
+        }
+
+        // New Function to navigate to History page
+        function goToHistory() {
+            window.location.href = 'history.html'; // Ensure this matches your actual filename
+        }
+    </script>
+</body>
+</html>

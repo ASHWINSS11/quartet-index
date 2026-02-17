@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Category Pie Chart</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-image: url('piebg.jpeg');
+            background-size: cover;
+            background-position: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: rgb(168, 41, 119);
+            overflow: hidden;
+        }
+
+        button {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, hwb(174 12% 52%) 100%, hsl(319, 61%, 30%) 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 30px;
+            font-size: 1.1rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            align-items: center;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, hsl(60, 61%, 46%) 0%, rgb(148, 127, 36) 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .chart-container {
+            width: 60%;
+            max-width: 600px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: hsl(260, 61%, 41%);
+            color: hwb(247 16% 34%);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: rgb(168, 41, 119);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="chart-container">
+        <h1>BMI Category Distribution</h1>
+        <canvas id="bmiChart"></canvas>
+        <button onclick="goBack()">Go Back to Nutritional Requirements</button>
+        <button onclick="goToHealthyPieChart()">View Healthy Pie Chart</button>
+    </div>
+
+    <script>
+        // Function to get URL parameter (BMI category)
+        function getParameterByName(name) {
+            const url = window.location.href;
+            const paramName = name.replace(/[\[\]]/g, '\\$&');
+            const regex = new RegExp('[?&]' + paramName + '(=([^&#]*)|&|#|$)');
+            const results = regex.exec(url);
+            return results ? decodeURIComponent(results[2].replace(/\+/g, ' ')) : null;
+        }
+
+        // Get BMI category from the URL parameter
+        const bmiCategory = getParameterByName('bmiCategory');
+
+        // Adjust the chart data based on the BMI category
+        let bmiData = {
+            labels: ['Underweight', 'Normal weight', 'Overweight', 'Obese'],
+            datasets: [{
+                label: 'BMI Categories',
+                data: [10, 45, 30, 15],  // Default values
+                backgroundColor: [
+                    'rgba(54, 162, 235, 0.6)',  // Blue for Underweight
+                    'rgba(75, 192, 192, 0.6)',  // Green for Normal weight
+                    'rgba(255, 205, 86, 0.6)',  // Yellow for Overweight
+                    'rgba(255, 99, 132, 0.6)'   // Red for Obese
+                ],
+                borderColor: [
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(255, 205, 86, 1)',
+                    'rgba(255, 99, 132, 1)'
+                ],
+                borderWidth: 1
+            }]
+        };
+
+        // Update the data dynamically based on BMI category
+        switch (bmiCategory) {
+            case 'Underweight':
+                bmiData.datasets[0].data = [100, 0, 0, 0];
+                break;
+            case 'Normal weight':
+                bmiData.datasets[0].data = [0, 100, 0, 0];
+                break;
+            case 'Overweight':
+                bmiData.datasets[0].data = [0, 0, 100, 0];
+                break;
+            case 'Obese':
+                bmiData.datasets[0].data = [0, 0, 0, 100];
+                break;
+            default:
+                console.error('Unknown BMI category:', bmiCategory);
+        }
+
+        // Configuration options for the pie chart
+        const config = {
+            type: 'pie',
+            data: bmiData,
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(tooltipItem) {
+                                const data = tooltipItem.raw;
+                                const total = tooltipItem.chart._metasets[0].total;
+                                const percentage = ((data / total) * 100).toFixed(2);
+                                return `${tooltipItem.label}: ${percentage}%`;
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        // Variable to hold chart instance
+        let bmiChartInstance;
+
+        // Function to initialize and render the pie chart
+        function renderChart() {
+            if (bmiChartInstance) {
+                bmiChartInstance.destroy();  // Destroy previous chart if it exists
+            }
+            bmiChartInstance = new Chart(
+                document.getElementById('bmiChart'),
+                config
+            );
+        }
+
+        // Render the chart when the page is shown or re-shown
+        window.addEventListener('pageshow', function() {
+            renderChart();
+        });
+
+        // Navigation buttons
+        function goBack() {
+            window.history.back();
+        }
+
+        function goToHealthyPieChart() {
+            window.location.href = 'healthy pie-chart.html';
+        }
+
+        // Initially render the chart when the page is loaded
+        renderChart();
+    </script>
+
+</body>
+</html>

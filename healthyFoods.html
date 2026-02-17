@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthy Foods Tips</title>
+    <style>
+        /* Basic styling for the body and background */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('food.jpeg'); /* Replace with your background image */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Container styling */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 20px;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-style: initial;
+        }
+
+        /* The main content box */
+        .box {
+            max-width: 700px;
+            width: 90%;
+            background: rgba(200, 200, 200, 0.85); 
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            position: relative;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        /* Animation for smoother page appearance */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Heading styles */
+        h1 {
+            font-size: 2.2rem;
+            color: hsl(260, 61%, 41%);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-top: 30px;
+            color: hsl(120, 61%, 34%);
+        }
+
+        /* List styling */
+        ul {
+            text-align: left;
+            margin: 20px auto;
+            padding-left: 40px;
+            list-style-type: disc;
+        }
+
+        ul li {
+            background: hsl(120, 61%, 96%);
+            padding: 10px 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 5px 10px hsla(142, 98%, 76%, 0.1);
+        }
+
+        /* Button styling */
+        button {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, hsl(319, 61%, 30%) 100%, hsl(319, 61%, 30%) 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 30px;
+            font-size: 1.1rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, rgb(189, 110, 46) 0%, hwb(25 14% 42%) 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive design for smaller screens */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            button {
+                padding: 12px 24px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+            <h1><i><b>Healthy Foods Tips</b></i></h1>
+            <div id="healthyFoodsSection">
+                <h2><i><b>Foods Recommended for Your BMI Category</b></i></h2>
+                <ul id="healthyFoodsList"></ul>
+                <img src="foodie.jpeg" alt="Food Image" width="300">
+            </div>
+            <button onclick="goBack()">Go Back to Diet & Exercise</button>
+            <!-- Button to navigate to Nutritional Requirements -->
+            <button onclick="goToNutritionalRequirements()">View Nutritional Requirements</button>
+        </div>
+    </div>
+
+    <script>
+        // Get the BMI category from the URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const bmiCategory = urlParams.get('bmiCategory');
+
+        // Object containing healthy food tips based on BMI category
+        const healthyFoodTips = {
+            'Underweight': [
+                'Whole milk and full-fat dairy products',
+                'Nuts, seeds, and nut butters',
+                'Starchy vegetables like potatoes and corn',
+                'Lean protein like chicken, turkey, and eggs',
+                'Healthy oils such as olive oil and avocado'
+            ],
+            'Normal weight': [
+                'Fruits and vegetables for balanced nutrients',
+                'Whole grains such as brown rice and quinoa',
+                'Lean proteins like chicken, fish, and tofu',
+                'Low-fat dairy or plant-based dairy alternatives',
+                'Healthy fats like nuts, seeds, and olive oil'
+            ],
+            'Overweight': [
+                'Fruits high in fiber like apples and berries',
+                'Vegetables such as spinach, kale, and broccoli',
+                'Whole grains like oatmeal and barley',
+                'Lean proteins including beans, legumes, and fish',
+                'Low-fat or fat-free dairy options'
+            ],
+            'Obese': [
+                'Non-starchy vegetables like leafy greens and peppers',
+                'Fruits with low sugar content like berries',
+                'Lean proteins including tofu, fish, and skinless poultry',
+                'Whole grains in controlled portions (quinoa, brown rice)',
+                'Healthy fats in moderation (avocados, nuts, olive oil)'
+            ]
+        };
+
+        // Display healthy food tips based on the BMI category
+        if (bmiCategory && healthyFoodTips[bmiCategory]) {
+            const healthyFoodsList = document.getElementById('healthyFoodsList');
+            healthyFoodTips[bmiCategory].forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                healthyFoodsList.appendChild(li);
+            });
+        } else {
+            document.getElementById('healthyFoodsSection').innerHTML = '<p>Unable to determine your BMI category. Please go back and try again.</p>';
+        }
+
+        // Function to go back to the diet and exercise page
+        function goBack() {
+            window.history.back();
+        }
+
+        // Function to go to the Nutritional Requirements page
+        function goToNutritionalRequirements() {
+            window.location.href = `NutritionalRequirements.html?bmiCategory=${bmiCategory}`;
+        }
+    </script>
+</body>
+</html>

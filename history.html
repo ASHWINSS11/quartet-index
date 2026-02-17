@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI History</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background-image: url('hisbg.jpeg'); /* Replace with your background image */
+            background-size: cover;
+            background-position: center center; /* Ensures the background is centered */
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            height: 100vh; /* Make sure the body takes full viewport height */
+            display: flex;
+            justify-content: center; /* Center horizontally */
+            align-items: center;    /* Center vertically */
+            color: hwb(247 16% 34%);
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+
+
+        .history-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px hwb(247 16% 34%);
+            max-width: 800px;
+            max-height: 1200px;
+            width: 90%;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgb(111, 12, 29);
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        li {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px hwb(247 16% 34%);
+            transition: transform 0.2s;
+        }
+
+        li:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        button {
+            padding: 12px 25px;
+            background-color: #ff6b6b;
+            border: none;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 1rem;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background-color: hsl(251, 100%, 65%);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="history-container">
+        <h1><b><i>BMI History</i></b></h1>
+        <img src="histo.jpeg" alt="History">
+        <!-- Display history items dynamically here -->
+        <ul id="historyList">
+            <!-- BMI history will be inserted here -->
+        </ul>
+
+        <!-- Clear History Button -->
+        <button onclick="clearHistory()">Clear History</button>
+        <!-- Go to Front Page Button -->
+        <button onclick="goToFrontPage()">Go to Front Page</button>
+    </div>
+
+    <script>
+        // Function to display history
+        function displayHistory() {
+            const historyList = document.getElementById('historyList');
+            const bmiHistory = JSON.parse(localStorage.getItem('bmiHistory')) || [];
+
+            if (bmiHistory.length === 0) {
+                historyList.innerHTML = '<li>No history available.</li>';
+                return;
+            }
+
+            bmiHistory.forEach(item => {
+                const listItem = document.createElement('li');
+                listItem.textContent = `Date: ${item.date}, Weight: ${item.weight}kg, Height: ${item.height}cm, BMI: ${item.bmi}, Category: ${item.category}`;
+                historyList.appendChild(listItem);
+            });
+        }
+
+        // Function to clear history
+        function clearHistory() {
+            localStorage.removeItem('bmiHistory');
+            location.reload(); // Reload to reflect changes
+        }
+
+        // Function to navigate to the front page
+        function goToFrontPage() {
+            window.location.href = 'index.html'; // Update with your actual front page filename
+        }
+
+        // Display history when the page loads
+        window.onload = displayHistory;
+    </script>
+
+</body>
+</html>

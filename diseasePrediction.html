@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Prediction</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('diprebg.jpeg'); /* Replace with your background image */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+            font-family:Arial, Helvetica, sans-serif;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 30px;
+        }
+
+        .box {
+            max-width: 700px;
+            width: 100%;
+            background: white; /* Gradient background */
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            color: hsl(235, 79%, 11%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            pointer-events: none;
+            transform: rotate(45deg);
+            transition: all 0.3s ease;
+        }
+
+        .box:hover::before {
+            top: -40%;
+            left: -40%;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        img {
+            max-width: 300px;
+            height: auto;
+            margin-top: 20px;
+            border-radius: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        ul {
+            text-align: left;
+            margin-left: 40px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, hsl(309, 39%, 49%), hsl(309, 39%, 59%));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, hwb(245 2% 67%), hwb(252 4% 63%));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        strong {
+            color: hsl(18, 100%, 62%);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+            <h1>Disease Prediction</h1>
+            <div id="predictionResult"></div>
+
+            <img src="disimg.jpeg" alt="Healthy Lifestyle Image" width="300"> <!-- Centered Image -->
+
+            <!-- Button to go to the next page for diet and exercises -->
+            <button onclick="goBack()">Go Back to Quetelet Index</button>
+            <button id="nextButton" onclick="goToNextPage()">View Diet & Exercise Recommendations</button>
+        </div>
+    </div>
+    <script src="diseaseprediction.js"></script>
+    <script>
+        // Get the BMI category from the URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const bmiCategory = urlParams.get('bmiCategory');
+
+        if (bmiCategory) {
+            // Call the getDiseasePrediction function to get the disease prediction and diet/exercise info
+            const { diseasePrediction } = getDiseasePrediction(bmiCategory);
+
+            // Display the disease prediction
+            const predictionResult = document.getElementById("predictionResult");
+            predictionResult.innerHTML = `
+                <p>Your BMI category is: <strong>${bmiCategory}</strong></p>
+                <p>Risk Level: <strong>${diseasePrediction.riskLevel}</strong></p>
+                <p>Diseases: <strong>${diseasePrediction.diseases.join(', ')}</strong></p>
+                <p>Advice: <strong>${diseasePrediction.advice}</strong></p>
+            `;
+        } else {
+            document.getElementById("predictionResult").innerHTML = "<p>Unable to determine BMI category. Please go back and try again.</p>";
+        }
+
+        // Function to go to the diet and exercise page
+        function goBack() {
+            window.history.back();
+        }
+        function goToNextPage() {
+            // Redirect to the diet and exercise page with the BMI category as a parameter
+            window.location.href = `dietExercise.html?bmiCategory=${encodeURIComponent(bmiCategory)}`;
+        }
+    </script>
+</body>
+</html>

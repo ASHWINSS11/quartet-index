@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diet & Exercise Recommendations</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            background-image: url('imgdiet.jpeg'); /* Replace with your background image */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #333;
+        }
+        
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Full viewport height */
+            padding: 20px;
+        }
+        
+        .box {
+            max-width: 700px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: hsl(210, 50%, 40%);
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin-top: 20px;
+            color: hsl(120, 60%, 35%);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        p {
+            font-size: 1.1rem;
+            color: #666;
+            margin: 15px 0;
+        }
+        
+        ul {
+            text-align: left;
+            margin: 20px auto;
+            padding-left: 20px;
+            list-style-type: disc;
+        }
+        
+        ul li {
+            background: #f9f9f9;
+            padding: 12px 18px;
+            margin: 10px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-size: 1.1rem;
+            font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+        
+        button {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, hsl(210, 50%, 40%) 0%, hsl(87, 50%, 35%) 100%);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 30px;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:hover {
+            background: linear-gradient(135deg, hsl(210, 50%, 35%) 0%, hsl(210, 50%, 30%) 100%);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+            transform: translateY(-3px);
+        }
+        
+        img {
+            margin-top: 20px;
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        img:hover {
+            transform: scale(1.05);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            ul li {
+                font-size: 1rem;
+            }
+            
+            button {
+                padding: 12px 24px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+            <h1>Diet & Exercise Recommendations</h1>
+            <div id="dietAndExerciseSection" style="margin-top: 20px;">
+                <img src="dietinside.jpeg" alt="Diet Image" width="300">
+                <h2>Diet Recommendations</h2>
+                <ul id="dietAdvice"></ul>
+                <img src="exerimg.jpeg" alt="Exercise Image" width="300">
+                <h2>Exercise Recommendations</h2>
+                <ul id="exerciseAdvice"></ul>
+            </div>
+            <button onclick="goBack()">Go Back to Disease Prediction</button>
+            <button id="healthyFoodsButton" onclick="goToHealthyFoodsPage()">View Healthy Foods Tips</button>
+        </div>
+    </div>
+    
+    <script src="diseaseprediction.js"></script>
+    <script>
+        // Get the BMI category from the URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const bmiCategory = urlParams.get('bmiCategory');
+
+        if (bmiCategory) {
+            // Call the getDiseasePrediction function to get diet and exercise recommendations
+            const { dietAndExercise } = getDiseasePrediction(bmiCategory);
+
+            // Display diet recommendations
+            const dietList = document.getElementById('dietAdvice');
+            dietAndExercise.diet.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                dietList.appendChild(li);
+            });
+
+            // Display exercise recommendations
+            const exerciseList = document.getElementById('exerciseAdvice');
+            dietAndExercise.exercises.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                exerciseList.appendChild(li);
+            });
+
+        } else {
+            document.getElementById("dietAndExerciseSection").innerHTML = "<p>Unable to determine BMI category. Please go back and try again.</p>";
+        }
+        function goBack() {
+            window.history.back();
+        }
+        // Function to go to the healthy foods tips page
+        function goToHealthyFoodsPage() {
+            window.location.href = `healthyFoods.html?bmiCategory=${encodeURIComponent(bmiCategory)}`;
+        }
+    </script>
+</body>
+</html>
